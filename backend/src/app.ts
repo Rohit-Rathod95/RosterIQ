@@ -13,6 +13,7 @@ import employeeRoutes from "./routes/employee.routes.js";
 import brandRoutes from "./routes/brand.routes.js";
 import processRoutes from "./routes/process.routes.js";
 import brandProcessRoutes from "./routes/brandProcess.routes.js";
+import allocationRoutes from "./routes/allocation.routes.js";
 
 dotenv.config();
 
@@ -80,6 +81,7 @@ app.use("/api/employees", employeeRoutes);
 app.use("/api/brands", brandRoutes);
 app.use("/api/processes", processRoutes);
 app.use("/api/brand-processes", brandProcessRoutes);
+app.use("/api/allocations", allocationRoutes);
 
 // Error middleware must be registered last.
 

@@ -133,3 +133,59 @@ Content-Type: application/json
 }
 
 DELETE http://localhost:5000/api/brand-processes/1
+
+### List allocations
+GET http://localhost:5000/api/allocations?isActive=true&page=1&limit=20
+
+### Get allocation
+GET http://localhost:5000/api/allocations/101
+
+### Create allocation
+POST http://localhost:5000/api/allocations
+Content-Type: application/json
+
+{
+  "employeeId": 35,
+  "brandProcessId": 82,
+  "allocationType": "PRIMARY",
+  "skillLevel": 4
+}
+
+### Bulk create allocations
+POST http://localhost:5000/api/allocations/bulk
+Content-Type: application/json
+
+{
+  "allocations": [
+    {
+      "employeeId": 35,
+      "brandProcessId": 82,
+      "allocationType": "PRIMARY",
+      "skillLevel": 5
+    },
+    {
+      "employeeId": 35,
+      "brandProcessId": 83,
+      "allocationType": "BACKUP",
+      "skillLevel": 3
+    }
+  ]
+}
+
+### Update allocation
+PATCH http://localhost:5000/api/allocations/101
+Content-Type: application/json
+
+{
+  "allocationType": "BACKUP",
+  "skillLevel": 5
+}
+
+### Deactivate allocation
+DELETE http://localhost:5000/api/allocations/101
+
+### Brand-process employees
+GET http://localhost:5000/api/brand-processes/82/employees?allocationType=PRIMARY&employeeIsActive=true
+
+### Eligible employees
+GET http://localhost:5000/api/brand-processes/82/eligible-employees?allocationType=PRIMARY&minSkillLevel=3
