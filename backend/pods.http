@@ -72,3 +72,64 @@ GET http://localhost:5000/api/employees/1/weekly-offs
 
 ### Employee leaves
 GET http://localhost:5000/api/employees/1/leaves?fromDate=2026-01-01&toDate=2026-12-31
+
+### List brands
+GET http://localhost:5000/api/brands?isActive=true&page=1&limit=20
+
+### Get brand
+GET http://localhost:5000/api/brands/1
+
+### Create brand
+POST http://localhost:5000/api/brands
+Content-Type: application/json
+
+{
+  "name": "TechGear",
+  "description": "Consumer electronics brand",
+  "podId": 1,
+  "operatingCalendar": "ALL_DAYS",
+  "priority": 4
+}
+
+### Brand employees
+GET http://localhost:5000/api/brands/1/employees?allocationIsActive=true
+
+### List processes
+GET http://localhost:5000/api/processes?isActive=true&page=1&limit=20
+
+### Create process
+POST http://localhost:5000/api/processes
+Content-Type: application/json
+
+{
+  "code": "QA",
+  "name": "Quality Assurance",
+  "description": "Customer support quality monitoring"
+}
+
+### List brand processes
+GET http://localhost:5000/api/brands/1/processes?isActive=true
+
+### Create brand process
+POST http://localhost:5000/api/brands/1/processes
+Content-Type: application/json
+
+{
+  "processId": 1,
+  "minStaff": 2,
+  "workloadMinutes": 120,
+  "operatingCalendar": null,
+  "windowStart": "09:00",
+  "windowEnd": "12:00"
+}
+
+### Get/update/deactivate brand process
+GET http://localhost:5000/api/brand-processes/1
+PATCH http://localhost:5000/api/brand-processes/1
+Content-Type: application/json
+
+{
+  "workloadMinutes": 150
+}
+
+DELETE http://localhost:5000/api/brand-processes/1

@@ -10,6 +10,9 @@ import { errorHandler } from "./middleware/errorHandler.js";
 import { notFound } from "./middleware/notFound.js";
 import podRoutes from "./routes/pod.routes.js";
 import employeeRoutes from "./routes/employee.routes.js";
+import brandRoutes from "./routes/brand.routes.js";
+import processRoutes from "./routes/process.routes.js";
+import brandProcessRoutes from "./routes/brandProcess.routes.js";
 
 dotenv.config();
 
@@ -74,6 +77,9 @@ app.get(
 
 app.use("/api/pods", podRoutes);
 app.use("/api/employees", employeeRoutes);
+app.use("/api/brands", brandRoutes);
+app.use("/api/processes", processRoutes);
+app.use("/api/brand-processes", brandProcessRoutes);
 
 // Error middleware must be registered last.
 
