@@ -24,7 +24,7 @@ Hard constraints include inactive entities, allocations, leaves, fixed offs, cap
 
 Soft constraints include preferred offs, backup allocations, workload balance and brand continuity.
 
-The constraint evaluator and greedy engine are intentionally not implemented in this phase.
+The Phase 3.3 constraint evaluator remains the single source of truth for assignment hard constraints. The Phase 3.4 greedy engine calls it without mutating scheduling state during candidate evaluation.
 
 ## Known Limitations
 
@@ -39,3 +39,7 @@ Phase 3.2 transforms the static context into monthly demand, availability and ca
 ## Constraint Foundation
 
 Phase 3.3 adds mandatory rest planning, mutable scheduling state and pure assignment validation. The future greedy engine must call `tryAssign` or the evaluator before committing assignments.
+
+## Greedy Scheduling
+
+Phase 3.4 adds deterministic in-memory greedy generation. It uses matrix and rest indexes, never mutates the prepared context, and reports partial coverage rather than silently treating shortages as success.
