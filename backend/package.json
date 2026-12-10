@@ -9,6 +9,7 @@
     "build": "tsc",
     "test:scheduling-context": "tsx src/scripts/testSchedulingContext.ts",
     "test:scheduling-matrices": "tsx src/scripts/testSchedulingMatrices.ts",
+    "test:scheduling-constraints": "tsx src/scripts/testSchedulingConstraints.ts",
     "start": "node dist/server.js",
     "typecheck": "tsc --noEmit"
   },

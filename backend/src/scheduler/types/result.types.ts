@@ -53,3 +53,14 @@ export interface SchedulingResult {
     warnings: SchedulingWarning[];
     metrics: SchedulingMetrics;
 }
+
+export interface ProposedAssignment {
+    employeeId: number;
+    brandProcessId: number;
+    date: string;
+    assignedMinutes: number;
+    startTime: string | null;
+    endTime: string | null;
+    allocationType: "PRIMARY" | "BACKUP";
+    assignmentSource: "GENERATED" | "MANUAL" | "REPAIR";
+}

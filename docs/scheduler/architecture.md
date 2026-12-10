@@ -35,3 +35,7 @@ The constraint evaluator and greedy engine are intentionally not implemented in 
 ## Matrix Preparation
 
 Phase 3.2 transforms the static context into monthly demand, availability and candidate matrices in memory. The prepared context is immutable relative to matrix builders and does not generate roster assignments.
+
+## Constraint Foundation
+
+Phase 3.3 adds mandatory rest planning, mutable scheduling state and pure assignment validation. The future greedy engine must call `tryAssign` or the evaluator before committing assignments.

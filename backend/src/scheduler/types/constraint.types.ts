@@ -1,5 +1,6 @@
 export type HardConstraintId =
     | "INACTIVE_EMPLOYEE"
+    | "INACTIVE_POD"
     | "INACTIVE_PARENT_ENTITY"
     | "INELIGIBLE_ALLOCATION"
     | "APPROVED_LEAVE"
@@ -24,4 +25,20 @@ export interface ConstraintEvaluationResult {
     hardViolations: HardConstraintId[];
     softViolations: SoftConstraintId[];
     warnings: string[];
+}
+
+export interface ConstraintViolationDetail {
+    code: HardConstraintId | SoftConstraintId | "UNKNOWN";
+    message: string;
+    employeeId: number;
+    brandProcessId: number;
+    date: string;
+    details: Record<string, string | number | boolean | null>;
+}
+
+export interface DetailedConstraintEvaluationResult {
+    isValid: boolean;
+    hardViolations: ConstraintViolationDetail[];
+    softViolations: ConstraintViolationDetail[];
+    warnings: ConstraintViolationDetail[];
 }
