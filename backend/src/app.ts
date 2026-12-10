@@ -14,6 +14,10 @@ import brandRoutes from "./routes/brand.routes.js";
 import processRoutes from "./routes/process.routes.js";
 import brandProcessRoutes from "./routes/brandProcess.routes.js";
 import allocationRoutes from "./routes/allocation.routes.js";
+import holidayRoutes from "./routes/holiday.routes.js";
+import weeklyOffRoutes from "./routes/weeklyOff.routes.js";
+import leaveRoutes from "./routes/leave.routes.js";
+import coverageRequirementRoutes from "./routes/coverageRequirement.routes.js";
 
 dotenv.config();
 
@@ -82,6 +86,10 @@ app.use("/api/brands", brandRoutes);
 app.use("/api/processes", processRoutes);
 app.use("/api/brand-processes", brandProcessRoutes);
 app.use("/api/allocations", allocationRoutes);
+app.use("/api/holidays", holidayRoutes);
+app.use("/api/weekly-offs", weeklyOffRoutes);
+app.use("/api/leaves", leaveRoutes);
+app.use("/api/coverage-requirements", coverageRequirementRoutes);
 
 // Error middleware must be registered last.
 

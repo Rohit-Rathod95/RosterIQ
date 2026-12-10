@@ -21,6 +21,11 @@ import {
     employeeListQuerySchema,
     updateEmployeeSchema
 } from "../schemas/employee.schema.js";
+import { createWeeklyOffSchema } from "../schemas/weeklyOff.schema.js";
+import { availabilityQuerySchema } from "../schemas/leave.schema.js";
+import { createWeeklyOff } from "../controllers/weeklyOff.controller.js";
+import { getEmployeeAvailability } from "../services/availability.service.js";
+import { asyncHandler } from "../utils/asyncHandler.js";
 
 const router = Router();
 
@@ -79,6 +84,27 @@ router.get(
     validateParams(employeeIdSchema),
     validateQuery(employeeLeaveQuerySchema),
     getEmployeeLeaves
+);
+router.post(
+    "/:id/weekly-offs",
+    validateParams(employeeIdSchema),
+    validate(createWeeklyOffSchema),
+    createWeeklyOff
+);
+router.get(
+    "/:id/availability",
+    validateParams(employeeIdSchema),
+    validateQuery(availabilityQuerySchema),
+    asyncHandler(async (req: Request, res: Response) => {
+        const { id } = req.validatedParams as { id: number };
+        const { date } = req.validatedQuery as { date: string };
+        const data = await getEmployeeAvailability(id, date);
+        res.status(200).json({
+            success: true,
+            message: "Employee availability fetched successfully",
+            data
+        });
+    })
 );
 
 export default router;

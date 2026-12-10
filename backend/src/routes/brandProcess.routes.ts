@@ -17,6 +17,16 @@ import {
     getBrandProcessEmployees,
     getEligibleEmployees
 } from "../controllers/allocation.controller.js";
+import {
+    createCoverageRequirement,
+    listCoverageRequirements
+} from "../controllers/coverageRequirement.controller.js";
+import {
+    createCoverageRequirementSchema,
+    demandQuerySchema
+} from "../schemas/coverageRequirement.schema.js";
+import { getResolvedDemand } from "../services/demand.service.js";
+import { asyncHandler } from "../utils/asyncHandler.js";
 
 const router = Router();
 
@@ -76,6 +86,32 @@ router.get(
     validateParams(brandProcessIdSchema),
     validateQuery(eligibleEmployeeQuerySchema),
     getEligibleEmployees
+);
+router.get(
+    "/:id/coverage-requirements",
+    validateParams(brandProcessIdSchema),
+    listCoverageRequirements
+);
+router.post(
+    "/:id/coverage-requirements",
+    validateParams(brandProcessIdSchema),
+    validate(createCoverageRequirementSchema),
+    createCoverageRequirement
+);
+router.get(
+    "/:id/demand",
+    validateParams(brandProcessIdSchema),
+    validateQuery(demandQuerySchema),
+    asyncHandler(async (req: Request, res: Response) => {
+        const { id } = req.validatedParams as { id: number };
+        const { date } = req.validatedQuery as { date: string };
+        const data = await getResolvedDemand(id, date);
+        res.status(200).json({
+            success: true,
+            message: "Resolved demand fetched successfully",
+            data
+        });
+    })
 );
 
 export default router;
