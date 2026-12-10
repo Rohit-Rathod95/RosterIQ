@@ -9,6 +9,7 @@ import { asyncHandler } from "./utils/asyncHandler.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 import { notFound } from "./middleware/notFound.js";
 import podRoutes from "./routes/pod.routes.js";
+import employeeRoutes from "./routes/employee.routes.js";
 
 dotenv.config();
 
@@ -72,6 +73,7 @@ app.get(
 // Feature routes
 
 app.use("/api/pods", podRoutes);
+app.use("/api/employees", employeeRoutes);
 
 // Error middleware must be registered last.
 

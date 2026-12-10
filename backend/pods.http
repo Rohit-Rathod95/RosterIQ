@@ -30,3 +30,45 @@ GET http://localhost:5000/api/pods/1/employees?isActive=true
 
 ### List POD brands
 GET http://localhost:5000/api/pods/1/brands?isActive=true
+
+### List active employees
+GET http://localhost:5000/api/employees?search=EMP&isActive=true&page=1&limit=20
+
+### Get employee
+GET http://localhost:5000/api/employees/1
+
+### Create employee
+POST http://localhost:5000/api/employees
+Content-Type: application/json
+
+{
+  "employeeCode": "EMP033",
+  "fullName": "Test Employee",
+  "email": "employee33@example.com",
+  "podId": 1,
+  "role": "EMPLOYEE",
+  "dailyCapacityMinutes": 480,
+  "weeklyRestDays": 1,
+  "maxConsecutiveWorkDays": 6
+}
+
+### Update employee
+PATCH http://localhost:5000/api/employees/1
+Content-Type: application/json
+
+{
+  "fullName": "Updated Employee",
+  "podId": 2
+}
+
+### Deactivate employee
+DELETE http://localhost:5000/api/employees/1
+
+### Employee allocations
+GET http://localhost:5000/api/employees/1/allocations?isActive=true
+
+### Employee weekly offs
+GET http://localhost:5000/api/employees/1/weekly-offs
+
+### Employee leaves
+GET http://localhost:5000/api/employees/1/leaves?fromDate=2026-01-01&toDate=2026-12-31
