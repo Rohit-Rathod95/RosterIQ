@@ -8,6 +8,7 @@ import { query } from "./utils/database.js";
 import { asyncHandler } from "./utils/asyncHandler.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 import { notFound } from "./middleware/notFound.js";
+import podRoutes from "./routes/pod.routes.js";
 
 dotenv.config();
 
@@ -68,7 +69,9 @@ app.get(
     })
 );
 
-// Feature routes will be registered here.
+// Feature routes
+
+app.use("/api/pods", podRoutes);
 
 // Error middleware must be registered last.
 

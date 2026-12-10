@@ -11,3 +11,12 @@ export interface Pagination {
     total: number;
     totalPages: number;
 }
+
+declare global {
+    namespace Express {
+        interface Request {
+            validatedQuery?: unknown;
+            validatedParams?: unknown;
+        }
+    }
+}

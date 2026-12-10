@@ -1,0 +1,32 @@
+### List active PODs
+GET http://localhost:5000/api/pods?search=POD&isActive=true&page=1&limit=20
+
+### Get one POD
+GET http://localhost:5000/api/pods/1
+
+### Create POD
+POST http://localhost:5000/api/pods
+Content-Type: application/json
+
+{
+  "name": "POD Delta",
+  "description": "New operational POD"
+}
+
+### Update POD
+PATCH http://localhost:5000/api/pods/1
+Content-Type: application/json
+
+{
+  "name": "POD Delta Updated",
+  "description": "Updated description"
+}
+
+### Deactivate POD
+DELETE http://localhost:5000/api/pods/1
+
+### List POD employees
+GET http://localhost:5000/api/pods/1/employees?isActive=true
+
+### List POD brands
+GET http://localhost:5000/api/pods/1/brands?isActive=true
