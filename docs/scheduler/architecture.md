@@ -28,7 +28,10 @@ The constraint evaluator and greedy engine are intentionally not implemented in 
 
 ## Known Limitations
 
-- No demand matrix or availability matrix is generated.
+- Demand, availability and candidate matrices are preparation-only; they do not generate assignments.
 - No roster assignments are calculated or persisted.
 - Missing historical roster records are unknown boundary history.
 - Repository integration tests require an isolated database.
+## Matrix Preparation
+
+Phase 3.2 transforms the static context into monthly demand, availability and candidate matrices in memory. The prepared context is immutable relative to matrix builders and does not generate roster assignments.
